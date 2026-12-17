@@ -39,6 +39,14 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
         return [
             [['admin'], 'default', 'value' => null],
             [['username', 'password', 'full_name', 'phone', 'email'], 'required'],
+
+            ['username', 'match', 'pattern' => '/^[a-z0-9]{6,}$/',
+            'message' => 'Латиница и цифры, не менее 6 символов'],
+            ['full_name', 'match', 'pattern' => '/^[а-яё\s]+$/',
+            'message'=> 'Кирилица и пробелы'],
+            [['password'], 'string', 'min' =>8],
+            [['username'], 'unique'],
+
             [['admin'], 'integer'],
             [['username', 'password', 'full_name', 'phone', 'email'], 'string', 'max' => 255],
         ];
@@ -51,11 +59,11 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
     {
         return [
             'id' => 'ID',
-            'username' => 'Username',
-            'password' => 'Password',
-            'full_name' => 'Full Name',
-            'phone' => 'Phone',
-            'email' => 'Email',
+            'username' => 'Логин',
+            'password' => 'Пароль',
+            'full_name' => 'ФИО',
+            'phone' => 'Телефон',
+            'email' => 'Электронная почта',
             'admin' => 'Admin',
         ];
     }
@@ -127,6 +135,11 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
     public function validateAuthKey($authKey)
     {
         return false;
+    }
+
+    public function isAdmin()
+    {
+        return (bool) $this->admin;
     }
 
 }

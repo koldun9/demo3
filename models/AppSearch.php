@@ -5,6 +5,7 @@ namespace app\models;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use app\models\App;
+use Yii;
 
 /**
  * AppSearch represents the model behind the search form of `app\models\App`.
@@ -45,10 +46,9 @@ class AppSearch extends App
 
         // add conditions that should always apply here
         
-        (!Yii::app->user->identity->isAdmin())
-        {
-            'query' => $addFilterWhere([
-                'user_id' => Yii::$app->user->identity->id
+        if (!Yii::$app->user->identity->isAdmin()) {
+            $query->andFilterWhere([
+                'user_id' => Yii::$app->user->id,
             ]);
         }
 

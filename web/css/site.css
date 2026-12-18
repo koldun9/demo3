@@ -1,3 +1,58 @@
+/* PKGH */
+@font-face {
+    font-family: "PT Sans Bold";
+    src: url("../fonts/PTSans-Bold.ttf");
+}
+@font-face {
+    font-family: "PT Sans Italic";
+    src: url("../fonts/PTSans-Italic.ttf");
+}
+@font-face {
+    font-family: "PT Sans";
+    src: url("../fonts/PTSans-Regular.ttf");
+}
+.logo {
+    color: #ffffff; 
+    text-shadow: 0 0 20px #007bff ;
+    font-family: "PT Sans Bold";
+    font-size: 24px;
+    transition: 0.5s;
+}
+.logo:hover {
+    color: #0d47a1; 
+    text-shadow: 0 0 20px #f8f9fa ;
+}
+body {
+    background-color: #f8f9fa;
+}
+.header {
+    background-color: #0d47a1;
+}
+h1 {
+    font-family: "PT Sans Bold";
+    font-size: 36px;
+    color: #0d47a1;
+}
+h2 {
+    font-family: "PT Sans Bold";
+    font-size: 24px;
+}
+h3 {
+    font-family: "PT Sans Bold";
+    font-size: 18px;
+}
+p {
+    font-family: "PT Sans";
+    font-size: 16px;
+}
+footer {
+    background-color: #6c757d;
+    font-family: "PT Sans Bold";
+    font-size: 18px; 
+    color: #f8f9fa;
+}
+/* PKGH */
+
 main > .container {
     padding: 70px 15px 20px;
 }

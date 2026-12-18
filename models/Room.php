@@ -46,8 +46,8 @@ class Room extends \yii\db\ActiveRecord
     {
         return [
             'id' => 'ID',
-            'name' => 'Name',
-            'type' => 'Type',
+            'name' => 'Название',
+            'type' => 'Тип',
         ];
     }
 

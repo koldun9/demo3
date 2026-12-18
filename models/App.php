@@ -56,12 +56,12 @@ class App extends \yii\db\ActiveRecord
     {
         return [
             'id' => 'ID',
-            'user_id' => 'User ID',
-            'room_id' => 'Room ID',
-            'start' => 'Start',
-            'payment' => 'Payment',
-            'status' => 'Status',
-            'feedback' => 'Feedback',
+            'user_id' => 'Пользователь',
+            'room_id' => 'Помещение',
+            'start' => 'Время начала',
+            'payment' => 'Способ оплаты',
+            'status' => 'Статус',
+            'feedback' => 'Отзыв',
         ];
     }
 

@@ -28,17 +28,16 @@ class AppController extends Controller
                         'delete' => ['POST'],
                     ],
                 ],
-            ]
 
-            'access' => [
+                'access' => [
                 'class' => \yii\filters\AccessControl::class,
                 'only' => ['create', 'update'],
                 'rules' => [
                     // deny all POST requests
-                    [
-                        'allow' => false,
-                        'verbs' => ['POST']
-                    ],
+                    // [
+                    //     'allow' => false,
+                    //     'verbs' => ['POST']
+                    // ],
                     // allow authenticated users
                     [
                         'allow' => true,
@@ -47,6 +46,7 @@ class AppController extends Controller
                     // everything else is denied
                 ],
             ],
+        ]
         );
     }
 
@@ -145,12 +145,14 @@ class AppController extends Controller
     protected function findModel($id)
     {
 
-        if(!Yii::app->user->identity->isAdmin()) {
-            if ($model->user_id != Yii::$app->user->identity->id) {
-                throw new NotFoundHttpException('The requested page does not exist.');
+        if (($model = App::findOne(['id' => $id])) !== null) {
+            if (!Yii::$app->user->identity->isAdmin()) {
+                if ($model->user_id != Yii::$app->user->id) {
+                    throw new NotFoundHttpException('The requested page does not exist.');
+                }
             }
+            return $model;
         }
-        return $model;
         
         throw new NotFoundHttpException('The requested page does not exist.');
     }

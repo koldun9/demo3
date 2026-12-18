@@ -10,15 +10,16 @@ use yii\grid\GridView;
 /** @var app\models\AppSearch $searchModel */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
-$this->title = 'Apps';
-$this->params['breadcrumbs'][] = $this->title;
+$this->title = Yii::$app->user->identity->isAdmin() ? "Панель управления: заявки" : "Мои заявки";
 ?>
 <div class="app-index">
 
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
-        <?= Html::a('Create App', ['create'], ['class' => 'btn btn-success']) ?>
+        <?php if(!Yii::$app->user->identity->isAdmin() && !Yii::$app->user->isGuest) : ?>
+            <?= Html::a('Создать заявку', ['create'], ['class' => 'btn btn-success']) ?>
+        <?php endif ?>
     </p>
 
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
@@ -34,8 +35,6 @@ $this->params['breadcrumbs'][] = $this->title;
             'room_id',
             'start',
             'payment',
-            //'status',
-            //'feedback:ntext',
             [
                 'class' => ActionColumn::className(),
                 'urlCreator' => function ($action, App $model, $key, $index, $column) {

@@ -5,9 +5,7 @@ use yii\helpers\Html;
 /** @var yii\web\View $this */
 /** @var app\models\App $model */
 
-$this->title = 'Create App';
-$this->params['breadcrumbs'][] = ['label' => 'Apps', 'url' => ['index']];
-$this->params['breadcrumbs'][] = $this->title;
+$this->title = 'Создание заявки';
 ?>
 <div class="app-create">
 
@@ -15,6 +13,9 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <?= $this->render('_form', [
         'model' => $model,
+
+        'rooms' => $rooms,
+        'payments' => $payments,
     ]) ?>
 
 </div>

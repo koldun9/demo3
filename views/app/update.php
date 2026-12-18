@@ -5,10 +5,7 @@ use yii\helpers\Html;
 /** @var yii\web\View $this */
 /** @var app\models\App $model */
 
-$this->title = 'Update App: ' . $model->id;
-$this->params['breadcrumbs'][] = ['label' => 'Apps', 'url' => ['index']];
-$this->params['breadcrumbs'][] = ['label' => $model->id, 'url' => ['view', 'id' => $model->id]];
-$this->params['breadcrumbs'][] = 'Update';
+$this->title = 'Изменение заявки: ' . $model->id;
 ?>
 <div class="app-update">
 
@@ -16,6 +13,9 @@ $this->params['breadcrumbs'][] = 'Update';
 
     <?= $this->render('_form', [
         'model' => $model,
+
+        'rooms' => $rooms,
+        'payments' => $payments,
     ]) ?>
 
 </div>

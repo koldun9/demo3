@@ -2,12 +2,14 @@
 
 namespace app\controllers;
 
+use Yii;
 use app\models\App;
 use app\models\AppSearch;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 use yii\filters\AccessControl;
+use app\models\Room;
 
 /**
  * AppController implements the CRUD actions for App model.
@@ -98,6 +100,9 @@ class AppController extends Controller
 
         return $this->render('create', [
             'model' => $model,
+
+            'rooms' => $this->getRooms(),
+            'payments' => $this->getPayments(),
         ]);
     }
 
@@ -118,6 +123,9 @@ class AppController extends Controller
 
         return $this->render('update', [
             'model' => $model,
+
+            'rooms' => $this->getRooms(),
+            'payments' => $this->getPayments(),
         ]);
     }
 
@@ -155,5 +163,17 @@ class AppController extends Controller
         }
         
         throw new NotFoundHttpException('The requested page does not exist.');
+    }
+
+    private function getRooms() {
+        $rooms = Room::find()->orderBy('name')->all();
+        return \yii\helpers\ArrayHelper::map($rooms, 'id', 'name');
+    }
+
+    private function getPayments() {
+        return [
+            'При очном посещении' => 'При очном посещении',
+            'Перевод по системе СБП' => 'Перевод по системе СБП',
+        ];
     }
 }

@@ -54,7 +54,7 @@ class AppSearch extends App
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
-            'pagination' => ['pageSize' => 2],
+            'pagination' => ['pageSize' => 3],
         ]);
 
         $this->load($params, $formName);

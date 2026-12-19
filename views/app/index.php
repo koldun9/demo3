@@ -1,10 +1,12 @@
 <?php
 
 use app\models\App;
-use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\grid\ActionColumn;
-use yii\grid\GridView;
+use kartik\grid\GridView;
+use yii\widgets\Pjax;
+use yii\widgets\ListView;
+use yii\bootstrap5\Html;
 
 /** @var yii\web\View $this */
 /** @var app\models\AppSearch $searchModel */
@@ -18,31 +20,23 @@ $this->title = Yii::$app->user->identity->isAdmin() ? "Панель управл
 
     <p>
         <?php if(!Yii::$app->user->identity->isAdmin() && !Yii::$app->user->isGuest) : ?>
-            <?= Html::a('Создать заявку', ['create'], ['class' => 'btn btn-success']) ?>
+            <?= Html::a('Новая заявка', ['create'], ['class' => 'btn btn-success']) ?>
         <?php endif ?>
     </p>
 
-    <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
-
-    <?= GridView::widget([
-        'dataProvider' => $dataProvider,
-        'filterModel' => $searchModel,
-        'columns' => [
-            ['class' => 'yii\grid\SerialColumn'],
-
-            'id',
-            'user_id',
-            'room_id',
-            'start',
-            'payment',
-            [
-                'class' => ActionColumn::className(),
-                'urlCreator' => function ($action, App $model, $key, $index, $column) {
-                    return Url::toRoute([$action, 'id' => $model->id]);
-                 }
+    <?php Pjax::begin(); ?>
+        
+        <?= ListView::widget([
+            'dataProvider' => $dataProvider,
+            'itemView' => '_card',
+            'layout' => "{summary}\n<div class='row'>{items}</div>\n{pager}",
+            'summary' => 'Показаны заявки {begin}-{end} из {totalCount}.',
+            'itemOptions' => ['tag' => false],
+            'pager' => [
+                'class' => \yii\bootstrap5\LinkPager::class,
+                'options' => ['class' => 'pagination justify-content-center mt-3'],
             ],
-        ],
-    ]); ?>
-
+        ]) ?>
+    <?php Pjax::end(); ?>
 
 </div>

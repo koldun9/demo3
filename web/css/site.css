@@ -17,6 +17,17 @@
     font-family: "PT Sans Bold";
     font-size: 24px;
     transition: 0.5s;
+    animation: logoFadeIn 2.8s ease-out both;
+}
+@keyframes logoFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 .logo:hover {
     color: #0d47a1; 
